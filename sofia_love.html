@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Софья 💖</title>
+<style>
+/* --- 基础样式 --- */
+body {
+  margin:0;
+  overflow:hidden;
+  font-family:"Comic Sans MS", cursive;
+  background: linear-gradient(135deg, #ffc1cc, #ffe0e6);
+}
+#container {
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* --- 信封 & 信件盒子 --- */
+.box {
+  background:#fff0f5;
+  width:420px;
+  min-height:260px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(255,0,100,0.5);
+  text-align:center;
+  padding:20px;
+  display:none;
+  position:relative;
+  transition: transform 0.5s;
+}
+.box.active { display:block; animation:fadeIn 1s; }
+.box:hover { transform: scale(1.05); }
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* --- 按钮 --- */
+button {
+  margin:10px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:hotpink;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition: 0.3s;
+}
+button:hover { background:#ff69b4; transform: scale(1.1); }
+
+/* --- 打字机文字 --- */
+#text { text-align:left; font-size:16px; line-height:1.5; }
+
+/* --- 爱心动画 --- */
+.heart {
+  position:absolute;
+  color:#ff69b4;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes float {
+  from {transform: translateY(100vh) rotate(0deg); opacity:1;}
+  to {transform: translateY(-10vh) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+
+<!-- 信封 -->
+<div id="envelope" class="box active">
+  <h2>💌 To my dear Софья</h2>
+  <p>Click to open</p>
+</div>
+
+<!-- 信件 -->
+<div id="letter" class="box">
+  <h2>My love:</h2>
+  <p id="text"></p>
+  <div id="choices">
+    <button id="btnNo">No</button>
+    <button id="btnYes">Yes</button>
+  </div>
+</div>
+
+<!-- No 页面 -->
+<div id="noPage" class="box">
+  <p style="font-size:40px;">🥺🥺🥺🥺🥺</p>
+  <p style="font-size:25px;">PLEASE!!!</p>
+  <p style="font-size:40px;">🥹🥹🥹🥹🥹</p>
+  <button id="backBtn">Choose again</button>
+</div>
+
+<!-- Yes 页面 -->
+<div id="yesPage" class="box">
+  <h1>ME TOO!!!</h1>
+  <h2>I LOVE YOU! ❤️</h2>
+</div>
+
+</div>
+
+<script>
+// 元素绑定
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const btnNo = document.getElementById("btnNo");
+const btnYes = document.getElementById("btnYes");
+const noPage = document.getElementById("noPage");
+const backBtn = document.getElementById("backBtn");
+const yesPage = document.getElementById("yesPage");
+const text = document.getElementById("text");
+const container = document.getElementById("container");
+
+// 信件文字
+const message=`My dear Софья,
+
+This is our first Valentine’s Day together.
+Meeting you and becoming your boyfriend
+is the luckiest thing that has ever happened to me.
+
+Even though distance separates us,
+I believe love can cross any distance.
+Our hearts will always stay connected.
+
+We had sweet moments and arguments,
+like every real couple does.
+But we never gave up on each other.
+
+So my love...
+Will you stay with me,
+and walk this long road together? ❤️`;
+
+// --- 打开信封 ---
+envelope.addEventListener('click', ()=>{
+  envelope.classList.remove('active');
+  letter.classList.add('active');
+  typeText();
+  spawnHearts(); // 开始爱心动画
+});
+
+// 打字机效果
+let i=0;
+function typeText(){
+  if(i<message.length){
+    text.innerHTML += message.charAt(i).replace("\n","<br>");
+    i++;
+    setTimeout(typeText,50);
+  } else {
+    btnNo.style.display = "inline-block";
+    btnYes.style.display = "inline-block";
+  }
+}
+
+// --- 选择逻辑 ---
+btnNo.addEventListener('click', ()=>{
+  letter.classList.remove('active');
+  noPage.classList.add('active');
+});
+backBtn.addEventListener('click', ()=>{
+  noPage.classList.remove('active');
+  letter.classList.add('active');
+});
+btnYes.addEventListener('click', ()=>{
+  letter.classList.remove('active');
+  yesPage.classList.add('active');
+});
+
+// --- 爱心动画 ---
+function spawnHearts(){
+  setInterval(()=>{
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '💖';
+    heart.style.left = Math.random()*window.innerWidth+'px';
+    heart.style.fontSize = (10+Math.random()*30)+'px';
+    container.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
